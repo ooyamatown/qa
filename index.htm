@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問Q&A</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+            background: linear-gradient(135deg, #0a1a2f 0%, #001e3c 100%);
+            min-height: 100vh;
+            color: #f5f5f5;
+        }
+
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00bcd4 0%, #2196f3 100%);
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(0, 188, 212, 0.3);
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00838f 0%, #1976d2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #b2ebf2;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #00bcd4;
+            box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #ef9a9a;
+        }
+
+        .form-input.error:focus {
+            border-color: #ef5350;
+            box-shadow: 0 0 0 4px rgba(239, 83, 80, 0.1);
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 14px;
+            margin-top: 8px;
+            animation: fadeIn 0.3s;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00bcd4 0%, #2196f3 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
+            transition: all 0.2s;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(135deg, #00acc1 0%, #1976d2 100%);
+            box-shadow: 0 6px 16px rgba(0, 188, 212, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .main-container {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .header-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00bcd4 0%, #2196f3 100%);
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(0, 188, 212, 0.3);
+        }
+
+        .header-logo svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .header-title {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff7b00 0%, #ff00cc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .header-subtitle {
+            font-size: 32px;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #ff7b00 0%, #ff6ec7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(255, 123, 0, 0.1);
+        }
+
+        .header-divider {
+            width: 96px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff7b00 0%, #ff00cc 100%);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff7b00;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 16px 16px 56px;
+            font-size: 18px;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            color: #333333;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ff7b00;
+            box-shadow: 0 4px 20px rgba(255, 123, 0, 0.3);
+            background: #ffffff;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        .search-info {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 12px;
+        }
+
+        .qa-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            border-left: 4px solid #ff7b00;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .qa-item:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .qa-question {
+            width: 100%;
+            padding: 24px;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+            gap: 16px;
+            transition: background 0.2s;
+        }
+
+        .qa-question:hover {
+            background: rgba(255, 123, 0, 0.15);
+        }
+
+        .qa-question-content {
+            flex: 1;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .qa-q-label {
+            color: #ff7b00;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .qa-q-text {
+            color: #f5f5f5;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .qa-chevron {
+            color: #ff7b00;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .qa-chevron.open {
+            transform: rotate(180deg);
+        }
+
+        .qa-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .qa-answer.open {
+            max-height: 500px;
+        }
+
+        .qa-answer-content {
+            padding: 0 24px 24px;
+        }
+
+        .qa-answer-box {
+            background: linear-gradient(135deg, rgba(10, 40, 80, 0.4) 0%, rgba(30, 60, 100, 0.3) 100%);
+            border-left: 4px solid #ff00cc;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .qa-a-label {
+            color: #ff00cc;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .qa-a-text {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 64px 24px;
+            background: rgba(10, 40, 80, 0.3);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .no-results-title {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .no-results-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer {
+            margin-top: 64px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            padding-bottom: 32px;
+        }
+
+        .footer-divider {
+            width: 64px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff7b00 0%, #ff00cc 100%);
+            margin: 0 auto 16px;
+            border-radius: 2px;
+        }
+
+        .footer-text {
+            font-size: 14px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContainer" class="main-container" style="display: block;">
+        <header class="header">
+            <p class="header-subtitle">よくある質問 Q&A</p>
+            <div class="header-divider"></div>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="質問を検索..."
+                >
+            </div>
+            <p class="search-info">全 <span id="totalCount">33</span> 件中 <span id="displayCount">33</span> 件を表示</p>
+        </div>
+
+        <div id="qaList" class="qa-list"></div>
+
+        <footer class="footer">
+            <div class="footer-divider"></div>
+            <p class="footer-text">お困りの際は、情報企画担当までお問い合わせください</p>
+        </footer>
+    </div>
+
+    <script>
+        const qaData = [
+
+{ id: 1, question: "このマニュアルの主な目的は何ですか？", answer: "東武トップツアーズの社員専用AIを活用して業務を効率化し、負担を軽減する方法をまとめ、継続的な成長を支えることです。" },
+{ id: 2, question: "社内の専用AIにはどこからアクセスしますか？", answer: "社内専用AIの利用マニュアルと動画マニュアルが用意されており、社内ポータル経由で利用します（外部公開のURLは含まれていません）。" },
+{ id: 3, question: "1. メール代筆機能とはどんな内容ですか？", answer: "ビジネスメールのテンプレートに沿って、任意のメールを代筆してくれます。迅速なメール作成を支援します。" },
+{ id: 4, question: "2. イラスト作成機能の特徴は何ですか？", answer: "商用利用可能なDALL3を用いて独自イラストを作成します。夜景や鉄道、観光シーンなどの例が挙げられています。" },
+{ id: 5, question: "3. 文章ライター機能の使い分けはどうしますか？", answer: "超高速で文章を作成しますが、正確性が求められる場合は『14. 調査レポート』の方を使います。" },
+{ id: 6, question: "4. 旅行プラン作成機能の使い方は？", answer: "行きたい観光地と期間を入力すると、自動で旅行プランを作成します。お任せ旅行、家族旅行、グルメ旅、歴史好き旅などから選択可能です。" },
+{ id: 7, question: "5. 観光庁AI申請（サカモトAI）機能の目的は何ですか？", answer: "観光系補助金の申請書の叩き台を作成します。自治体名・観光地名を入力し、補助金フォーマットは指示により変化するため指示に従います。" },
+{ id: 8, question: "6. 観光アピール機能はどんな用途ですか？", answer: "観光PR文のたたき台を作成します。具体例として東京スカイツリーや日光東照宮などが挙げられます。" },
+{ id: 9, question: "7. 行政AIマサルとは何ですか？", answer: "公務員専用のAPI（マサル）を指し、公共情報から引用元を表示して正確性を確認できます。全国の自治体で活用されています。" },
+{ id: 10, question: "8. 骨太政策 U1 Ver1 はどんな機能ですか？", answer: "公共事業に関する資料を読み込ませ、ユーザーの入力を元に経済・マーケティングの提案と課題解決案を提示します。" },
+{ id: 11, question: "9. グラフから地域政策を作成する手順は？", answer: "地名と課題を入力し、左の画像ボタンからグラフ等をアップロードして分析後、解決策を提案します。" },
+{ id: 12, question: "10. 文章校正システムの主な機能は何ですか？", answer: "誤字脱字を修正し、読みやすさを向上させ、句読点や段落の調整を行います。" },
+{ id: 13, question: "11. 文章要約システムはどんな場面で使えますか？", answer: "長い文章を要約して出力します。Wordやテキスト形式での出力に対応しています。" },
+{ id: 14, question: "12. 議事録形式システムの用途は？", answer: "WORDやZOOMの文字起こしを議事録形式に変換します。社内での会議録作成を省力化します。" },
+{ id: 15, question: "13. 事業計画書の作成機能について教えてください。", answer: "事業計画書を作成します。自治体とのマッチングを想定した例文が示されています。" },
+{ id: 16, question: "14. 調査レポート機能の特徴は？", answer: "大量の関連URLから正確なレポートを作成します。引用元サイトで確認でき、信頼性を高めます。" },
+{ id: 17, question: "15. プレスリリース作成機能の使い方は？", answer: "プレスリリースのフォーマットに合わせた原稿を作成します。事例としての文面例が挙げられています。" },
+{ id: 18, question: "16. グローバル翻訳機能の範囲は？", answer: "日本語を含む他言語への翻訳が可能で、テキストやWordへ出力して業務に活用できます。" },
+{ id: 19, question: "17. 一般ChatGPTとは何ですか？", answer: "社内AI（東武AI）と比較して、通常のChatGPTを指します。ウェブサイト上のものとは異なり、入力データが外部へ出ることはなく、学習にも影響を与えません（社内仕様の前提条件を想定）。" },
+{ id: 20, question: "生成AI利用時のポイントは何ですか？", answer: "主なポイントは、1) 明確で具体的な質問をすること、2) 短く、簡潔に伝えること、3) 背景情報を含めること、4) 順序立てて説明すること、5) 正しい言葉遣いと文法を使うことです。"}
+
+ ];
+
+        let openId = null;
+
+        const mainContainer = document.getElementById('mainContainer');
+
+        // Q&A表示
+        function renderQA(data) {
+            const qaList = document.getElementById('qaList');
+            qaList.innerHTML = '';
+
+            if (data.length === 0) {
+                qaList.innerHTML = `
+                    <div class="no-results">
+                        <p class="no-results-title">該当する質問が見つかりませんでした</p>
+                        <p class="no-results-subtitle">別のキーワードで検索してください</p>
+                    </div>
+                `;
+                return;
+            }
+
+            data.forEach(qa => {
+                const qaItem = document.createElement('div');
+                qaItem.className = 'qa-item';
+                qaItem.innerHTML = `
+                    <button class="qa-question" data-id="${qa.id}">
+                        <div class="qa-question-content">
+                            <span class="qa-q-label">Q.</span>
+                            <p class="qa-q-text">${qa.question}</p>
+                        </div>
+                        <svg class="qa-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="qa-answer" data-id="${qa.id}">
+                        <div class="qa-answer-content">
+                            <div class="qa-answer-box">
+                                <span class="qa-a-label">A.</span>
+                                <p class="qa-a-text">${qa.answer}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                qaList.appendChild(qaItem);
+            });
+
+            // クリックイベント
+            document.querySelectorAll('.qa-question').forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = parseInt(button.dataset.id);
+                    const answer = document.querySelector(`.qa-answer[data-id="${id}"]`);
+                    const chevron = button.querySelector('.qa-chevron');
+
+                    if (openId === id) {
+                        answer.classList.remove('open');
+                        chevron.classList.remove('open');
+                        openId = null;
+                    } else {
+                        if (openId !== null) {
+                            const prevAnswer = document.querySelector(`.qa-answer[data-id="${openId}"]`);
+                            const prevChevron = document.querySelector(`.qa-question[data-id="${openId}"] .qa-chevron`);
+                            prevAnswer.classList.remove('open');
+                            prevChevron.classList.remove('open');
+                        }
+                        answer.classList.add('open');
+                        chevron.classList.add('open');
+                        openId = id;
+                    }
+                });
+            });
+        }
+
+        // 検索機能
+        const searchInput = document.getElementById('searchInput');
+        const displayCount = document.getElementById('displayCount');
+        const totalCount = document.getElementById('totalCount');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase().trim();
+            let filtered = qaData;
+
+            if (term) {
+                filtered = qaData.filter(qa => 
+                    qa.question.toLowerCase().includes(term) || 
+                    qa.answer.toLowerCase().includes(term)
+                );
+            }
+
+            openId = null;
+            renderQA(filtered);
+            displayCount.textContent = filtered.length;
+        });
+        
+        // 初期表示時にQ&Aを表示する
+        window.addEventListener('load', () => {
+            renderQA(qaData);
+        });
+    </script>
+</body>
+</html>
